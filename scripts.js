@@ -14,7 +14,7 @@ function isNonEmptyString(v) {
   return typeof v === "string" && v.trim().length > 0;
 }
 
-/** Sýnir listann snyrtilega í console. */
+
 function list() {
   if (todoList.length === 0) {
     console.info("📪 Engin verkefni á listanum.");
@@ -28,7 +28,7 @@ function list() {
   console.table(rows);
 }
 
-/** Snýr 1-based eða 0-based inntaki yfir í 0-based index.
+/** 
  *  @param {unknown} raw
  *  @returns {number|null}
  */
@@ -47,7 +47,7 @@ function coerceIndex(raw) {
   return idx;
 }
 
-/** Bætir við nýju verkefni.
+/** 
  *  @param {unknown} [text]
  *  @returns {TodoItem|null}
  */
@@ -77,7 +77,7 @@ function createTodoItem(text) {
   return item;
 }
 
-/** Snýr stöðu verkefnis (klárað/óklárað).
+/** 
  *  @param {unknown} n
  */
 function toggleFinished(n) {
@@ -97,7 +97,7 @@ function toggleFinished(n) {
   console.log(`${item.finished ? "✔️" : "○"} „${item.text}“ er núna ${item.finished ? "klárað" : "óklárað"}.`);
 }
 
-/** Birta einföld tölfræði. */
+
 function stats() {
   const total = todoList.length;
   const finished = todoList.reduce((acc, it) => acc + (it.finished ? 1 : 0), 0);
@@ -105,7 +105,7 @@ function stats() {
   console.log(`Staða — Klárað: ${finished} • Óklárað: ${open} • Samtals: ${total}`);
 }
 
-/** Eyðir öllum kláruðum (með staðfestingu). */
+
 function clear() {
   if (todoList.length === 0) {
     console.info("📪 Listinn er nú þegar tómur.");
@@ -129,7 +129,6 @@ function clear() {
   list();
 }
 
-/** Leiðbeint innsláttarlúppa. */
 function start() {
   while (true) {
     const input = prompt("Nýtt verkefni (Cancel til að hætta):");
